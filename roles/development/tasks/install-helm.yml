@@ -102,6 +102,7 @@
 - name: Install the helm-unittests plugin for helm
   become: no
   command:
-    cmd: helm plugin install https://github.com/helm-unittest/helm-unittest --version v1.0.3 --verify=false
+    # regression in version 1.0.3: https://github.com/helm-unittest/helm-unittest/issues/826
+    cmd: helm plugin install https://github.com/helm-unittest/helm-unittest --version v1.0.1 --verify=false
 
 - include_tasks: install-helm-sops.yml

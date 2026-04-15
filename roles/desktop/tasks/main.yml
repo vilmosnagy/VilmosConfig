@@ -9,12 +9,38 @@
 - name: "BASH Config | HISTSIZE"
   lineinfile:
     path: /home/vilmosnagy/.bashrc
-    line: 'HISTSIZE=-1'
+    regexp: '^HISTSIZE='
+    line: 'HISTSIZE=9999999999999999'
 
 - name: "BASH Config | HISTFILESIZE"
   lineinfile:
     path: /home/vilmosnagy/.bashrc
-    line: 'HISTFILESIZE=-1'
+    regexp: '^HISTFILESIZE='
+    line: 'HISTFILESIZE=999999999999999999'
+
+- name: "Bash | Enable histappend"
+  lineinfile:
+    path: /home/vilmosnagy/.bashrc
+    regexp: '^shopt -s histappend'
+    line: 'shopt -s histappend'
+
+- name: "Bash | Sync history across sessions"
+  lineinfile:
+    path: /home/vilmosnagy/.bashrc
+    regexp: '^PROMPT_COMMAND='
+    line: 'PROMPT_COMMAND="history -a; history -n"'
+
+- name: "Bash | Ignore duplicate commands"
+  lineinfile:
+    path: /home/vilmosnagy/.bashrc
+    regexp: '^HISTCONTROL='
+    line: 'HISTCONTROL=ignoredups:erasedups'
+
+- name: "Bash | Add timestamps to history"
+  lineinfile:
+    path: /home/vilmosnagy/.bashrc
+    regexp: '^HISTTIMEFORMAT='
+    line: 'HISTTIMEFORMAT="%F %T "'
 
 #- name: "Bluetooth   | Disable the Headset Unit Profile"
 #  lineinfile:
