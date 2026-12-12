@@ -1,0 +1,3 @@
+- name: "[GLAB]        | Install the GitLab CLI"
+  community.general.snap:
+    name: glab

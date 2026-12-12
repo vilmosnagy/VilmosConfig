@@ -27,4 +27,5 @@
 - include_tasks: config-git-hooks.yml
 - include_tasks: install-k9s.yml
 - include_tasks: install-cloudflared.yml
+- include_tasks: install-glab.yml
 - include_tasks: install-pulumi.yml
