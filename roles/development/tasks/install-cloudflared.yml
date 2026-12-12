@@ -7,3 +7,25 @@
 - name: "[CLOUDFLARED]   | Install cloudflared cli"
   when: ansible_pkg_mgr == 'dnf'
   dnf: name=cloudflared
+
+- name: "[CLOUDFLARED]   | Install the repo's signing key"
+  when: ansible_pkg_mgr == 'apt'
+  get_url:
+    url: https://pkg.cloudflare.com/cloudflare-main.gpg
+    dest: /usr/share/keyrings/cloudflare-main.gpg
+    mode: '0644'
+
+- name: "[CLOUDFLARED]   | Ensure cloudflared repo present"
+  when: ansible_pkg_mgr == 'apt'
+  copy:
+    src: cloudflared.sources
+    dest: /etc/apt/sources.list.d/cloudflared.sources
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: "[CLOUDFLARED]   | Install cloudflared cli"
+  when: ansible_pkg_mgr == 'apt'
+  apt:
+    name: cloudflared
+    update_cache: true
