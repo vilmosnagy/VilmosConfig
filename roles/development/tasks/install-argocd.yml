@@ -1,0 +1,18 @@
+- name: "[argocd]      | Download argocd"
+  get_url:
+    url: "https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64"
+    dest: /tmp/argocd-linux-amd64
+    mode: '0755'
+
+- name: "[argocd]      | Move argocd binary into place."
+  command:
+    cmd: cp /tmp/argocd-linux-amd64 /usr/local/bin/argocd
+
+- name: "[argocd]      | run chmod"
+  command:
+    cmd: chmod 755 /usr/local/bin/argocd
+
+- name: "[argocd]      | Setup the autocompletition in the bashrc"
+  lineinfile:
+    path: /home/vilmosnagy/.bashrc
+    line: 'source <(argocd completion bash)'

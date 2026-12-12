@@ -16,6 +16,7 @@
 - include_tasks: install-minikube.yml
 - include_tasks: install-k3d.yml
 - include_tasks: install-argo.yml
+- include_tasks: install-argocd.yml
 - include_tasks: install-helm.yml
 - include_tasks: install-terraform.yml
 - include_tasks: install-packer.yml
