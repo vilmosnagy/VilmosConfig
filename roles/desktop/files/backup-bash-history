@@ -1,0 +1,10 @@
+#!/bin/sh
+# Daily snapshot of ~/.bash_history, keeps ~7 days.
+set -eu
+src="$HOME/.bash_history"
+dir="$HOME/.bash_history_backups"
+mkdir -p "$dir"
+chmod 700 "$dir"
+[ -s "$src" ] || exit 0   # never back up an empty/missing file
+cp -p "$src" "$dir/.bash_history.bak$(date +%F)"
+find "$dir" -name '.bash_history.bak*' -type f -mtime +7 -delete

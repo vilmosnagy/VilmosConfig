@@ -6,23 +6,29 @@
 - include_tasks: main-apt.yml
   when: ansible_pkg_mgr == 'apt'
 
-- name: "BASH Config | HISTSIZE"
-  lineinfile:
-    path: /home/vilmosnagy/.bashrc
-    regexp: '^HISTSIZE='
-    line: 'HISTSIZE=9999999999999999'
-
-- name: "BASH Config | HISTFILESIZE"
-  lineinfile:
-    path: /home/vilmosnagy/.bashrc
-    regexp: '^HISTFILESIZE='
-    line: 'HISTFILESIZE=999999999999999999'
-
 - name: "Bash | Enable histappend"
   lineinfile:
     path: /home/vilmosnagy/.bashrc
     regexp: '^shopt -s histappend'
     line: 'shopt -s histappend'
+
+# Keep these near the top of .bashrc (right after histappend): if .bashrc is
+# interrupted later (Ctrl-C during slow completions/evals), the shell would
+# otherwise run with the default 500 limit and truncate ~/.bash_history on exit.
+# Avoid absurdly huge values: bash keeps these in a C int and they may overflow.
+- name: "BASH Config | HISTSIZE"
+  lineinfile:
+    path: /home/vilmosnagy/.bashrc
+    regexp: '^HISTSIZE='
+    insertafter: '^shopt -s histappend'
+    line: 'HISTSIZE=10000000'
+
+- name: "BASH Config | HISTFILESIZE"
+  lineinfile:
+    path: /home/vilmosnagy/.bashrc
+    regexp: '^HISTFILESIZE='
+    insertafter: '^HISTSIZE='
+    line: 'HISTFILESIZE=10000000'
 
 - name: "Bash | Sync history across sessions"
   lineinfile:
@@ -41,6 +47,29 @@
     path: /home/vilmosnagy/.bashrc
     regexp: '^HISTTIMEFORMAT='
     line: 'HISTTIMEFORMAT="%F %T "'
+
+- name: "Bash | Ensure ~/.local/bin exists"
+  file:
+    path: /home/vilmosnagy/.local/bin
+    state: directory
+    owner: vilmosnagy
+    group: vilmosnagy
+    mode: '0755'
+
+- name: "Bash | Install bash history backup script"
+  copy:
+    src: backup-bash-history
+    dest: /home/vilmosnagy/.local/bin/backup-bash-history
+    owner: vilmosnagy
+    group: vilmosnagy
+    mode: '0755'
+
+- name: "Bash | Hourly bash history backup (one file per day, keeps ~7 days)"
+  cron:
+    name: "backup bash history"
+    user: vilmosnagy
+    minute: "17"
+    job: "$HOME/.local/bin/backup-bash-history"
 
 #- name: "Bluetooth   | Disable the Headset Unit Profile"
 #  lineinfile:
