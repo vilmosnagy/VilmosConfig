@@ -29,6 +29,8 @@
      - guilt
      - podman
      - buildah
+     - mkcert
+     - nss-tools
      - pipenv
      - telnet
 
